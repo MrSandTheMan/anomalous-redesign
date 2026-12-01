@@ -204,6 +204,56 @@
     });
   }
 
+  /* Review form (review.html) — star rating + review, posts type=review. */
+  var reviewForm = $("#reviewForm");
+  if (reviewForm) {
+    var starsEl = $("#rStars"), starsLabel = $("#rStarsLabel"), reviewNote = $("#reviewNote");
+    var selStars = 0;
+    var STAR_WORDS = ["", "1 star", "2 stars", "3 stars", "4 stars", "5 stars"];
+    function paintStars(n) {
+      $$("button", starsEl).forEach(function (b) {
+        b.classList.toggle("on", parseInt(b.getAttribute("data-stars"), 10) <= n);
+      });
+      if (starsLabel) starsLabel.textContent = n > 0 ? "You picked " + STAR_WORDS[n] + "." : "Tap a star to rate us.";
+    }
+    $$("button", starsEl).forEach(function (b) {
+      b.addEventListener("click", function () {
+        selStars = parseInt(b.getAttribute("data-stars"), 10);
+        paintStars(selStars);
+      });
+    });
+    reviewForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      function f(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+      var name = f("rName"), business = f("rBusiness"), email = f("rEmail"),
+        service = f("rService"), text = f("rText");
+      var share = document.getElementById("rShare") ? document.getElementById("rShare").checked : false;
+      if (!name) {
+        if (reviewNote) { reviewNote.textContent = "Add your name so we know who this is from."; reviewNote.hidden = false; }
+        return;
+      }
+      if (selStars === 0) {
+        if (reviewNote) { reviewNote.textContent = "Tap a star to rate us first."; reviewNote.hidden = false; }
+        return;
+      }
+      if (!text) {
+        if (reviewNote) { reviewNote.textContent = "Write a line or two about how the work went."; reviewNote.hidden = false; }
+        return;
+      }
+      if (email && email.indexOf("@") < 0) {
+        if (reviewNote) { reviewNote.textContent = "That email does not look right. Fix it, or leave it blank."; reviewNote.hidden = false; }
+        return;
+      }
+      postForm({ type: "review", name: name, email: email, business: business,
+        service: service, stars: selStars, share: share ? "yes" : "no", review: text });
+      reviewForm.hidden = true;
+      var done = $("#reviewDone"), doneText = $("#reviewDoneText");
+      if (doneText) doneText.textContent = name.split(" ")[0] + ", thanks. Your " + STAR_WORDS[selStars] + " review is in.";
+      if (done) done.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   /* Quiz wizard (5 scripts page) */
   var quiz = $("#quiz");
   if (quiz) {
