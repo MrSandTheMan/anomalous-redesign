@@ -6,7 +6,56 @@
   function postForm(data) {
     if (!FORM_ENDPOINT || FORM_ENDPOINT.indexOf("__ANOMALOUS") === 0) return;
     data.token = FORM_TOKEN;
+    var s = getSource();
+    data.utm_source = s.utm_source; data.utm_medium = s.utm_medium;
+    data.utm_campaign = s.utm_campaign; data.utm_term = s.utm_term;
+    data.utm_content = s.utm_content; data.referrer = s.referrer;
+    data.landing_page = s.landing_page;
     fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) }).catch(function () {});
+  }
+
+  /* Lead-source capture (Dec 9, 2026): same pattern as the Corestone quote form.
+     Hidden UTM + referrer + landing page, first meaningful touch wins,
+     persisted across pages in sessionStorage. Fail-soft throughout: a storage
+     or parse error returns empty fields and never breaks a submit. */
+  var SOURCE_KEY = "ano_source";
+  function readSource() {
+    try { var r = sessionStorage.getItem(SOURCE_KEY); return r ? JSON.parse(r) : {}; }
+    catch (e) { return {}; }
+  }
+  (function storeSourceTouch() {
+    try {
+      var prev = readSource();
+      if (prev && (prev.utm_source || prev.referrer)) return; /* first meaningful touch wins */
+      var q = new URLSearchParams(window.location.search);
+      sessionStorage.setItem(SOURCE_KEY, JSON.stringify({
+        utm_source: q.get("utm_source") || "",
+        utm_medium: q.get("utm_medium") || "",
+        utm_campaign: q.get("utm_campaign") || "",
+        utm_term: q.get("utm_term") || "",
+        utm_content: q.get("utm_content") || "",
+        referrer: document.referrer || "",
+        landing_page: window.location.pathname || "/"
+      }));
+    } catch (e) {}
+  })();
+  function getSource() {
+    try {
+      var at = readSource();
+      var q = new URLSearchParams(window.location.search);
+      return {
+        utm_source: at.utm_source || q.get("utm_source") || "",
+        utm_medium: at.utm_medium || q.get("utm_medium") || "",
+        utm_campaign: at.utm_campaign || q.get("utm_campaign") || "",
+        utm_term: at.utm_term || q.get("utm_term") || "",
+        utm_content: at.utm_content || q.get("utm_content") || "",
+        referrer: at.referrer || document.referrer || "",
+        landing_page: at.landing_page || window.location.pathname || "/"
+      };
+    } catch (e) {
+      return { utm_source: "", utm_medium: "", utm_campaign: "", utm_term: "",
+        utm_content: "", referrer: "", landing_page: "" };
+    }
   }
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
