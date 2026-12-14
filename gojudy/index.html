@@ -390,11 +390,30 @@
         esc(c.resource.label) + "</a></div>";
     }
 
-    /* signal scan highlight card: summary + CSV download (Dec 14, 2026) */
+    /* signal scan highlight card: banner + summary + CSV download (Dec 14, 2026) */
     if (c.signal_scan && c.signal_scan.title) {
       var ss = c.signal_scan;
-      h += '<div class="go-card" style="border-color:' + RED + ';"><h2>' +
-        esc(ss.title) + "</h2><p>" +
+      h += '<div class="go-card" style="border-color:' + RED + ';">' +
+        (ss.banner_url
+          ? '<div style="position:relative;margin:0 0 18px;">' +
+            '<img src="' + esc(ss.banner_url) + '" alt="' +
+            esc(ss.banner_alt || "Top engagers podium graphic") +
+            '" style="display:block;width:100%;height:auto;border-radius:12px;">' +
+            '<button class="go-ss-share" aria-label="Share this graphic" title="Share" ' +
+            'style="position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;' +
+            'border-radius:50%;background:rgba(12,12,12,.72);color:#fff;cursor:pointer;' +
+            'display:flex;align-items:center;justify-content:center;padding:0;">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/>' +
+            '<circle cx="18" cy="19" r="3"/>' +
+            '<path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>' +
+            '<a class="go-btn ghost" href="' + esc(ss.banner_url) +
+            '" download style="margin:0 0 18px;">' +
+            esc(ss.banner_download_label || "Download the graphic") + "</a>" +
+            '<p class="go-msg go-ss-share-msg" style="margin:0 0 14px;"></p>'
+          : "") +
+        "<h2>" + esc(ss.title) + "</h2><p>" +
         esc(ss.text || "").replace(/\n/g, "<br><br>") + "</p>" +
         (ss.download_url
           ? '<a class="go-btn" href="' + esc(ss.download_url) +
@@ -549,6 +568,37 @@
 
     /* wire the handshake research modal (notes only) */
     wireHandshakeModal(root, hr);
+
+    /* signal scan banner share: native share sheet, copy-link fallback (Dec 14, 2026) */
+    var ssShare = root.querySelector(".go-ss-share");
+    if (ssShare && c.signal_scan && c.signal_scan.banner_url) {
+      ssShare.addEventListener("click", function () {
+        var url = c.signal_scan.banner_url;
+        var msgEl = root.querySelector(".go-ss-share-msg");
+        var say = function (t) { if (msgEl) msgEl.textContent = t; };
+        var copyFallback = function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              say("Link copied. Paste it anywhere to share.");
+            }).catch(function () { say(url); });
+          } else { say(url); }
+        };
+        if (navigator.share) {
+          fetch(url).then(function (r) { return r.blob(); }).then(function (blob) {
+            var file = new File([blob], "judy-top-engagers-2026.png", { type: blob.type || "image/png" });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              return navigator.share({ files: [file], title: "Top Engagers of 2026" });
+            }
+            return navigator.share({ title: "Top Engagers of 2026", url: url });
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyFallback();
+          });
+        } else {
+          copyFallback();
+        }
+      });
+    }
 
     /* signal scan yes/no: full-year prompt (Dec 14, 2026) */
     var ssYn = root.querySelector(".go-ss-yn");
