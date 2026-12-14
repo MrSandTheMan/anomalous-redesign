@@ -432,7 +432,7 @@
             "</div>"
           : "") +
         (ss.prompt
-          ? '<p style="margin-top:18px;font-weight:700;color:#fff;">' + esc(ss.prompt) + "</p>" +
+          ? '<p style="margin-top:18px;font-weight:700;color:#111;">' + esc(ss.prompt) + "</p>" +
             '<div class="go-ss-yn" style="display:flex;gap:10px;flex-wrap:wrap;">' +
             '<button class="go-btn" data-ss-answer="yes">' + esc(ss.yes_label || "Yes") + "</button>" +
             '<button class="go-btn ghost" data-ss-answer="no">' + esc(ss.no_label || "No") + "</button>" +
@@ -547,9 +547,6 @@
         "</div></div>";
     }
 
-    h += '<p class="go-footer">Questions? Email <a href="mailto:' + esc(c.footer_email) + '">' +
-      esc(c.footer_email) + "</a><br>This page updates live as your project moves.</p>";
-
     if (c.homescreen && c.homescreen.enabled) {
       h += '<div class="go-hs"><p>Want to add this page to your home screen?</p>' +
         '<div class="go-hsbtns">' +
@@ -557,6 +554,10 @@
         '<button class="go-btn" data-guide="android">Android</button></div>' +
         '<div class="go-hsguide"><img alt="Add to home screen guide"></div></div>';
     }
+
+    h += '<p class="go-footer">Questions? Email <a href="mailto:' + esc(c.footer_email) + '">' +
+      esc(c.footer_email) + "</a><br>This page updates live as your project moves.</p>";
+
 
     var root = document.createElement("div");
     root.id = "go-root";
