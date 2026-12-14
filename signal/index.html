@@ -58,7 +58,7 @@
 
   <div class="card">
     <h2>Why repeat engagers matter</h2>
-    <p class="proof">Most agents post and never see who is actually paying attention. <b>The repeat engagers are the warmest pool you already have:</b> people who like and comment again and again. The free scan names them. The full year is where the list gets serious.</p>
+    <p class="proof">Most agents post and never see who is actually paying attention. <b>The repeat engagers are the warmest pool you already have:</b> people who like and comment again and again. The free scan names them.</p>
   </div>
 
   <div class="card highlight">
@@ -68,7 +68,15 @@
       <input type="text" id="f-name" required autocomplete="name">
       <label for="f-email">Email</label>
       <input type="email" id="f-email" required autocomplete="email">
-      <label for="f-handle">Your Instagram handle</label>
+      <label>Which platforms should we scan?</label>
+      <div class="radio-row">
+        <label><input type="checkbox" name="platform" value="Instagram" checked> Instagram</label>
+        <label><input type="checkbox" name="platform" value="TikTok"> TikTok</label>
+        <label><input type="checkbox" name="platform" value="Facebook"> Facebook</label>
+        <label><input type="checkbox" name="platform" value="LinkedIn"> LinkedIn</label>
+        <label><input type="checkbox" name="platform" value="YouTube"> YouTube</label>
+      </div>
+      <label for="f-handle">Handle:</label>
       <input type="text" id="f-handle" required placeholder="@handle">
       <label>Do you talk about your business on social media?</label>
       <div class="radio-row">
@@ -108,6 +116,13 @@
   var msg = document.getElementById("lead-msg");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    var platforms = Array.prototype.map.call(
+      form.querySelectorAll('input[name="platform"]:checked'),
+      function (c) { return c.value; });
+    if (platforms.length === 0) {
+      msg.textContent = "Pick at least one platform first.";
+      return;
+    }
     btn.disabled = true;
     btn.textContent = "Sending...";
     var payload = Object.assign({
@@ -115,9 +130,10 @@
       type: "conversion",
       name: document.getElementById("f-name").value.trim(),
       email: document.getElementById("f-email").value.trim(),
-      estimates: { product: "FREE 30-day signal scan lead", price: 0 },
+      estimates: { product: "FREE 30-day signal scan lead", platforms: platforms, price: 0 },
       answers: {
         order: "FREE 30-DAY SIGNAL SCAN LEAD",
+        platforms: platforms.join(", "),
         handle_to_scan: document.getElementById("f-handle").value.trim(),
         talks_about_business_on_social: (form.querySelector('input[name="talks-business"]:checked') || {}).value || "not answered",
         promise: "sheet within 48 hours"
