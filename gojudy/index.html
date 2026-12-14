@@ -419,6 +419,17 @@
           ? '<a class="go-btn" href="' + esc(ss.download_url) +
             '" download style="display:block;text-align:center;box-sizing:border-box;">' + esc(ss.download_label || "Download the CSV") + "</a>"
           : "") +
+        (ss.promo && ss.promo.title
+          ? '<div style="border-top:1px solid #2a2a2a;margin-top:20px;padding-top:18px;">' +
+            '<h2>' + esc(ss.promo.title) + "</h2><p>" +
+            esc(ss.promo.text || "").replace(/\n/g, "<br><br>") + "</p>" +
+            (ss.promo.button_url
+              ? '<a class="go-btn" href="' + esc(ss.promo.button_url) +
+                '" style="display:block;text-align:center;box-sizing:border-box;">' +
+                esc(ss.promo.button_label || "Get my full-year scan") + "</a>"
+              : "") +
+            "</div>"
+          : "") +
         (ss.prompt
           ? '<p style="margin-top:18px;font-weight:700;color:#fff;">' + esc(ss.prompt) + "</p>" +
             '<div class="go-ss-yn" style="display:flex;gap:10px;flex-wrap:wrap;">' +
