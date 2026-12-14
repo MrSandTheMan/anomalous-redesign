@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 <meta property="og:title" content="Top Engagers of 2026 | Anomalous">
-<meta property="og:description" content="A full year of Instagram engagement, scanned and ranked, with a deep scan on your top 100. $365 flat, a dollar a day of data.">
+<meta property="og:description" content="A full year of engagement across Instagram, TikTok, Facebook, LinkedIn, and YouTube, scanned and ranked, with deeper details on your top 100. $91.25 per platform, a quarter a day of data.">
 <meta property="og:type" content="website">
-<meta name="description" content="A full year of Instagram engagement, scanned and ranked. Every engager, repeat engagers flagged, with deeper details on the top 100, where we can find them. $365 flat, a dollar a day of data.">
+<meta name="description" content="A full year of engagement, scanned and ranked. Every engager, repeat engagers flagged, with deeper details on the top 100, where we can find them. $91.25 per platform, a quarter a day of data.">
 <style>
   *{box-sizing:border-box}
   body{background:#0c0c0c;color:#fff;margin:0;font-family:Inter,-apple-system,'Segoe UI',sans-serif;}
@@ -155,6 +155,10 @@
   var msg = document.getElementById("order-msg");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (selectedPlatforms().length === 0) {
+      msg.textContent = "Pick at least one platform first.";
+      return;
+    }
     btn.disabled = true;
     btn.textContent = "Sending...";
     var whose = form.querySelector('input[name="whose"]:checked');
