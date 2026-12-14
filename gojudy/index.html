@@ -597,7 +597,7 @@
     var ssShare = root.querySelector(".go-ss-share");
     if (ssShare && c.signal_scan && c.signal_scan.banner_url) {
       ssShare.addEventListener("click", function () {
-        var url = c.signal_scan.banner_url;
+        var url = c.signal_scan.banner_download_url || c.signal_scan.banner_url;
         var msgEl = root.querySelector(".go-ss-share-msg");
         var say = function (t) { if (msgEl) msgEl.textContent = t; };
         var copyFallback = function () {
