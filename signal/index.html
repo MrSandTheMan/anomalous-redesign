@@ -93,7 +93,8 @@
       <button class="btn" type="submit" id="order-btn">Order my scan, $365</button>
     </form>
     <p class="msg" id="order-msg"></p>
-    <p class="fine">We email your secure payment link and confirm the handle before we start. Contact details come from publicly available sources and are matched where available; match rate is not 100 percent.</p>
+    <a class="btn" id="pay-btn" href="https://www.paypal.com/ncp/payment/V7L4X7KLW73U6" target="_blank" rel="noopener" style="display:none;text-align:center;text-decoration:none;">Complete payment, $365</a>
+    <p class="fine">Payment is by secure PayPal checkout, right after you order. We confirm the handle before we start. Contact details come from publicly available sources and are matched where available; match rate is not 100 percent.</p>
   </div>
 
   <p class="footer">Questions? Email <a href="mailto:team@goanomalous.com">team@goanomalous.com</a><br>Anomalous, marketing for real estate businesses.</p>
@@ -146,7 +147,8 @@
     }).then(function (r) { return r.json(); }).then(function (r) {
       if (r && r.ok) {
         form.style.display = "none";
-        msg.textContent = "Got it. We will email your secure payment link and confirm the handle before we start.";
+        msg.textContent = "Got it. One last step: complete payment and we start your scan.";
+        document.getElementById("pay-btn").style.display = "block";
       } else { throw new Error("bad response"); }
     }).catch(function () {
       btn.disabled = false;
