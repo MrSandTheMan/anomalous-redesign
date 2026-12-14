@@ -203,13 +203,19 @@
     }).then(function (r) { return r.json(); }).then(function (r) {
       if (r && r.ok) {
         form.style.display = "none";
-        if (totalFor(selectedPlatforms().length) === 365) {
+        var n = selectedPlatforms().length;
+        var payBtn = document.getElementById("pay-btn");
+        if (totalFor(n) === 365) {
           msg.textContent = "Got it. One last step: complete payment and we start your scan.";
-          document.getElementById("pay-btn").style.display = "block";
+          payBtn.href = "https://www.paypal.com/ncp/payment/V7L4X7KLW73U6";
+          payBtn.textContent = "Complete payment, $365";
         } else {
-          msg.textContent = "Got it. We will email your secure payment link for " +
-            money(totalFor(selectedPlatforms().length)) + " and start your scan once it is paid.";
+          msg.textContent = "Got it. One last step: complete payment and we start your scan. " +
+            "Set quantity to " + n + " on the PayPal page, one per platform.";
+          payBtn.href = "https://www.paypal.com/ncp/payment/WUAHSRT83DBFY";
+          payBtn.textContent = "Complete payment, " + money(totalFor(n));
         }
+        payBtn.style.display = "block";
       } else { throw new Error("bad response"); }
     }).catch(function () {
       btn.disabled = false;
