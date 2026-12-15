@@ -431,6 +431,18 @@
           ? '<img src="' + esc(ss.top10_url) + '" alt="' + esc(ss.top10_alt || "Your top 10 repeat engagers, ranked") +
             '" style="display:block;width:100%;height:auto;border:3px solid #111;box-shadow:6px 6px 0 #E00020;margin:20px 0 4px;box-sizing:border-box;">'
           : "") +
+        (c.plays && c.plays.title
+          ? '<div style="border-top:3px solid #111;margin-top:20px;padding-top:18px;">' +
+            '<h2>' + esc(c.plays.title) + "</h2><p>" + esc(c.plays.text || "").replace(/\n/g, "<br><br>") + "</p>" +
+            (c.plays.image_url ? '<img src="' + esc(c.plays.image_url) + '" alt="' + esc(c.plays.image_alt || "Thank your top engagers: one DM, one coffee") + '" style="display:block;width:100%;height:auto;border:3px solid #111;box-shadow:6px 6px 0 #E00020;margin:16px 0;box-sizing:border-box;">' : "") +
+            (c.plays.links && c.plays.links.length
+              ? '<p style="font-weight:700;color:#111;margin:14px 0 10px;">Gift cards, ready to send:</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">' +
+                c.plays.links.map(function (l) {
+                  return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener" style="background:#FFD60A;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #111;font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:14px;padding:12px 18px;text-decoration:none;">' + esc(l.label) + "</a>";
+                }).join("") + "</div>"
+              : "") +
+            "</div>"
+          : "") +
         (ss.promo && ss.promo.title
           ? '<div style="border-top:3px solid #111;margin-top:20px;padding-top:18px;">' +
             '<h2>' + esc(ss.promo.title) + "</h2><p>" +
@@ -559,19 +571,6 @@
     }
 
 
-    if (c.plays && c.plays.title) {
-      var pl = c.plays;
-      h += '<div class="go-card">' +
-        "<h2>" + esc(pl.title) + "</h2><p>" + esc(pl.text || "").replace(/\n/g, "<br><br>") + "</p>" +
-        (pl.image_url ? '<img src="' + esc(pl.image_url) + '" alt="' + esc(pl.image_alt || "Thank your top engagers: one DM, one coffee") + '" style="display:block;width:100%;height:auto;border:3px solid #111;box-shadow:6px 6px 0 #E00020;margin:16px 0;box-sizing:border-box;">' : "") +
-        (pl.links && pl.links.length
-          ? '<p style="font-weight:700;color:#111;margin:14px 0 10px;">Gift cards, ready to send:</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">' +
-            pl.links.map(function (l) {
-              return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener" style="background:#FFD60A;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #111;font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:14px;padding:12px 18px;text-decoration:none;">' + esc(l.label) + "</a>";
-            }).join("") + "</div>"
-          : "") +
-        "</div>";
-    }
 
     if (c.homescreen && c.homescreen.enabled) {
       h += '<div class="go-hs"><p>Add to home screen?</p>' +
