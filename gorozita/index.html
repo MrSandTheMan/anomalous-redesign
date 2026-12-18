@@ -267,6 +267,16 @@
       }
     }
 
+
+    /* Signal free month */
+    if (c.signal_free) {
+      var sf = c.signal_free;
+      h += '<div class="go-sect">Signal Scan</div>';
+      h += '<div class="go-invite"><h2>' + esc(sf.title) + "</h2><p>" + esc(sf.text) + "</p>" +
+        '<p><a href="' + esc(sf.button_url) + '" target="_blank" rel="noopener" style="display:inline-block;background:#FFD60A;color:#111;font-weight:700;padding:12px 22px;border-radius:8px;text-decoration:none">' +
+        esc(sf.button_label) + "</a></p></div>";
+    }
+
     h += '<p class="go-footer">Questions? Email <a href="mailto:' + esc(c.footer_email) + '">' +
       esc(c.footer_email) + "</a><br>This page updates live as your project moves.</p>";
 
