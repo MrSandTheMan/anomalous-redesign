@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get a Free Floorplan · Anomalous</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f6f6f6; color: #1d1d1d; line-height: 1.55; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  header.hero { background: #1d1d1d; color: #fcfcfc; border-radius: 14px; padding: 36px 32px; margin-bottom: 28px; }
+  .kicker { font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #ff0004; margin-bottom: 8px; }
+  .hero h1 { font-size: 30px; font-weight: 700; margin-bottom: 6px; }
+  .hero p { color: #b9b4aa; font-size: 15px; }
+  .card { background: #fff; border: 1px solid #e3e3e3; border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+  .card h2 { font-size: 20px; color: #1d1d1d; margin-bottom: 4px; }
+  .sub { color: #6f6a5e; font-size: 14px; margin-bottom: 8px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+  input[type=email] { width: 100%; padding: 11px 12px; border: 1px solid #e3e3e3; border-radius: 8px; font-size: 15px; }
+  .drop { border: 2px dashed #c9c9c9; border-radius: 10px; padding: 32px 20px; text-align: center; cursor: pointer; margin-top: 6px; }
+  .drop:hover { border-color: #ff0004; }
+  .drop input { display: none; }
+  .drop .big { font-size: 15px; font-weight: 600; }
+  .drop .small { font-size: 13px; color: #6f6a5e; margin-top: 4px; }
+  #fileinfo { font-size: 13.5px; margin-top: 10px; display: none; }
+  .btn { display: inline-block; background: #ff0004; color: #fff; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; border: none; cursor: pointer; margin-top: 20px; }
+  .btn:hover { background: #cc2127; }
+  .btn:disabled { background: #c9c9c9; cursor: not-allowed; }
+  .tips { font-size: 14px; }
+  .tips li { margin-bottom: 8px; margin-left: 18px; }
+  .note { font-size: 13.5px; color: #6f6a5e; background: #fcfcfc; border-left: 3px solid #ff0004; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-top: 14px; }
+  #success { display: none; }
+  #success h2 { margin-bottom: 8px; }
+  .back { display: inline-block; margin-bottom: 16px; font-size: 14px; color: #6f6a5e; text-decoration: none; }
+  footer { text-align: center; color: #8a857a; font-size: 13px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← All free tools</a>
+
+  <header class="hero">
+    <div class="kicker">Tool 01 · Free</div>
+    <h1>Get a professional floorplan.</h1>
+    <p>Film a phone video walkthrough of your home. We turn it into a polished floorplan — free, delivered by email.</p>
+  </header>
+
+  <div class="card" id="formcard">
+    <h2>Request your floorplan</h2>
+    <p class="sub">One email, one video. That's the whole form. We deliver within 48 hours.</p>
+    <form id="fpform">
+      <label for="email">Email (we deliver the floorplan here)</label>
+      <input type="email" id="email" required placeholder="jane@email.com">
+      <label>Walkthrough video</label>
+      <div class="drop" id="drop">
+        <input type="file" id="video" accept="video/*">
+        <div class="big">📹 Tap to choose your walkthrough video</div>
+        <div class="small">MP4 or MOV · under 500MB works best · film in landscape</div>
+      </div>
+      <div id="fileinfo"></div>
+      <button class="btn" type="submit" id="submitbtn">Send my video →</button>
+    </form>
+    <div class="note"><strong>On Squarespace:</strong> connect this form's submit to your upload endpoint or Drive intake (see the <code>UPLOAD_ENDPOINT</code> hook in this page's code). Until then, requests show a confirmation and you'll follow up with a secure upload link.</div>
+  </div>
+
+  <div class="card" id="success">
+    <h2>✅ Request received!</h2>
+    <p class="sub" id="successmsg"></p>
+  </div>
+
+  <div class="card">
+    <h2>How to film your walkthrough</h2>
+    <ul class="tips">
+      <li>Hold your phone <strong>horizontally</strong> (landscape).</li>
+      <li>Walk slowly through every room — don't skip closets or hallways.</li>
+      <li>Turn <strong>all lights on</strong> before you start.</li>
+      <li>Keep the camera at chest height, panning smoothly.</li>
+      <li>2–4 minutes total is plenty.</li>
+    </ul>
+  </div>
+
+  <footer>© 2026 Anomalous LLC · For informational purposes only.</footer>
+</div>
+
+<script>
+/* ============================================================
+   INTEGRATION HOOK — wire this to your real upload endpoint
+   (Cloudinary, Drive API, etc.) when ready. Until then, the
+   form shows a confirmation and you follow up manually.
+   ============================================================ */
+const UPLOAD_ENDPOINT = null; // e.g. "https://your-upload-endpoint.com/upload"
+
+const drop = document.getElementById('drop');
+const fileInput = document.getElementById('video');
+const fileinfo = document.getElementById('fileinfo');
+const form = document.getElementById('fpform');
+
+drop.addEventListener('click', () => fileInput.click());
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.style.borderColor = '#ff0004'; });
+drop.addEventListener('dragleave', () => drop.style.borderColor = '#c9c9c9');
+drop.addEventListener('drop', e => {
+  e.preventDefault(); drop.style.borderColor = '#c9c9c9';
+  if (e.dataTransfer.files.length) { fileInput.files = e.dataTransfer.files; showFile(); }
+});
+fileInput.addEventListener('change', showFile);
+
+function showFile() {
+  const f = fileInput.files[0];
+  if (!f) return;
+  const mb = (f.size / 1048576).toFixed(1);
+  fileinfo.style.display = 'block';
+  fileinfo.innerHTML = '📎 <strong>' + f.name + '</strong> · ' + mb + 'MB' +
+    (f.size > 524288000 ? '<br><span style="color:#8f2b2b">Heads up: over 500MB — trim it or film a shorter walkthrough for a smoother upload.</span>' : '');
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('submitbtn');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  const f = fileInput.files[0];
+  const email = document.getElementById('email').value.trim();
+
+  if (UPLOAD_ENDPOINT && f) {
+    const fd = new FormData();
+    fd.append('video', f);
+    fd.append('email', email);
+    try { await fetch(UPLOAD_ENDPOINT, { method: 'POST', body: fd }); } catch (err) { /* fall through to confirmation */ }
+  }
+  document.getElementById('formcard').style.display = 'none';
+  document.getElementById('success').style.display = 'block';
+  document.getElementById('successmsg').textContent =
+    'We\'ll email your secure upload link to ' + email +
+    ' shortly, then deliver your floorplan within 48 hours.';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
