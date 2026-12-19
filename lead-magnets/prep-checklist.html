@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For-Sale Prep Checklist · Anomalous</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f6f6f6; color: #1d1d1d; line-height: 1.55; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  header.hero { background: #1d1d1d; color: #fcfcfc; border-radius: 14px; padding: 36px 32px; margin-bottom: 28px; }
+  .kicker { font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #ff0004; margin-bottom: 8px; }
+  .hero h1 { font-size: 30px; font-weight: 700; margin-bottom: 6px; }
+  .hero p { color: #b9b4aa; font-size: 15px; }
+  .progress { background: #fff; border: 1px solid #e3e3e3; border-radius: 12px; padding: 20px 28px; margin-bottom: 20px; position: sticky; top: 12px; z-index: 5; }
+  .progress .bar { height: 10px; background: #ececec; border-radius: 6px; overflow: hidden; margin-top: 8px; }
+  .progress .fill { height: 100%; background: #ff0004; width: 0%; transition: width .3s; border-radius: 6px; }
+  .progress .txt { font-size: 14px; font-weight: 600; }
+  .group { background: #fff; border: 1px solid #e3e3e3; border-radius: 12px; padding: 24px 28px; margin-bottom: 16px; }
+  .group h2 { font-size: 18px; margin-bottom: 12px; }
+  .item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #f0f0f0; cursor: pointer; font-size: 15px; }
+  .item:last-child { border-bottom: none; }
+  .item input { width: 20px; height: 20px; margin-top: 2px; accent-color: #ff0004; flex-shrink: 0; cursor: pointer; }
+  .item.done span { text-decoration: line-through; color: #8a857a; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .btn { display: inline-block; background: #ff0004; color: #fff; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; border: none; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: #cc2127; }
+  .btn.ghost { background: #fff; color: #1d1d1d; border: 1px solid #e3e3e3; }
+  .note { font-size: 13.5px; color: #6f6a5e; background: #fcfcfc; border-left: 3px solid #ff0004; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-top: 14px; }
+  .back { display: inline-block; margin-bottom: 16px; font-size: 14px; color: #6f6a5e; text-decoration: none; }
+  footer { text-align: center; color: #8a857a; font-size: 13px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← All free tools</a>
+
+  <header class="hero">
+    <div class="kicker">Tool 03 · Free</div>
+    <h1>The for-sale prep checklist.</h1>
+    <p>Everything that gets a home photo-ready, room by room. Check things off — your progress saves automatically, so you can finish later.</p>
+  </header>
+
+  <div class="progress">
+    <div class="txt" id="progresstxt">0 of 16 done</div>
+    <div class="bar"><div class="fill" id="progressfill"></div></div>
+  </div>
+
+  <div id="checklist"></div>
+
+  <div class="row">
+    <button class="btn" id="emailbtn">📧 Email me my progress</button>
+    <button class="btn ghost" id="resetbtn">Reset checklist</button>
+  </div>
+  <div class="note">Your progress is saved in this browser automatically — come back anytime and pick up where you left off.</div>
+
+  <footer>© 2026 Anomalous LLC · For informational purposes only.</footer>
+</div>
+
+<script>
+const KEY = 'anomalous-prep-checklist-v1';
+
+const GROUPS = [
+  { title: '🧹 Declutter & depersonalize', items: [
+    'Clear all countertops (kitchen + baths)',
+    'Remove family photos and personal items',
+    'Edit closets down to half-full',
+    'Clear garage sightlines — buyers peek in'
+  ]},
+  { title: '🔧 Quick repairs', items: [
+    'Patch nail holes + touch-up paint',
+    'Fix dripping faucets',
+    'Replace burnt-out bulbs (all same color temp)',
+    'Tighten loose handles and hinges'
+  ]},
+  { title: '🛋️ Staging', items: [
+    'Make beds hotel-style',
+    'Fresh folded towels in every bath',
+    'One statement piece per room — remove the rest',
+    'Open all blinds and curtains'
+  ]},
+  { title: '🌿 Curb appeal & photo day', items: [
+    'Mow + edge the lawn',
+    'Power-wash entry and walkway',
+    'New doormat, front door touched up',
+    'Photo day: all lights ON, toilet lids down, cars out of driveway'
+  ]}
+];
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+
+const list = document.getElementById('checklist');
+GROUPS.forEach((g, gi) => {
+  const div = document.createElement('div');
+  div.className = 'group';
+  div.innerHTML = '<h2>' + g.title + '</h2>';
+  g.items.forEach((text, ii) => {
+    const id = gi + '-' + ii;
+    const label = document.createElement('label');
+    label.className = 'item' + (state[id] ? ' done' : '');
+    label.innerHTML = '<input type="checkbox" data-id="' + id + '"' + (state[id] ? ' checked' : '') + '><span>' + text + '</span>';
+    div.appendChild(label);
+  });
+  list.appendChild(div);
+});
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = GROUPS.reduce((n, g) => n + g.items.length, 0);
+  const done = Object.values(state).filter(Boolean).length;
+  document.getElementById('progresstxt').textContent = done + ' of ' + total + ' done' + (done === total ? ' 🎉 Photo-ready!' : '');
+  document.getElementById('progressfill').style.width = (done / total * 100) + '%';
+}
+
+list.addEventListener('change', e => {
+  const id = e.target.dataset.id;
+  state[id] = e.target.checked;
+  e.target.closest('.item').classList.toggle('done', e.target.checked);
+  save();
+});
+
+document.getElementById('resetbtn').addEventListener('click', () => {
+  if (!confirm('Reset the whole checklist?')) return;
+  state = {};
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  document.querySelectorAll('#checklist input').forEach(i => { i.checked = false; i.closest('.item').classList.remove('done'); });
+  updateProgress();
+});
+
+document.getElementById('emailbtn').addEventListener('click', () => {
+  const email = prompt('Where should we send your progress?');
+  if (!email || !email.includes('@')) return;
+  const lines = [];
+  let done = 0, total = 0;
+  GROUPS.forEach((g, gi) => {
+    lines.push('', g.title);
+    g.items.forEach((text, ii) => {
+      const id = gi + '-' + ii;
+      total++;
+      if (state[id]) { done++; lines.push('  ✅ ' + text); }
+      else { lines.push('  ⬜ ' + text); }
+    });
+  });
+  const body = 'My for-sale prep progress: ' + done + ' of ' + total + ' done.\n' + lines.join('\n') +
+    '\n\n— via the free Anomalous prep checklist';
+  window.location.href = 'mailto:' + encodeURIComponent(email) +
+    '?subject=' + encodeURIComponent('My home prep checklist — ' + done + '/' + total + ' done') +
+    '&body=' + encodeURIComponent(body);
+});
+
+updateProgress();
+</script>
+</body>
+</html>
