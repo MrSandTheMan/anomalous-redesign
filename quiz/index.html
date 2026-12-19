@@ -86,7 +86,7 @@ function submit(){
    est.lines.map(function(l){return '<div class="line"><span>'+l[0]+'</span><b>$'+l[1].toLocaleString()+'</b></div>'}).join("")+
    (est.prepare?'<div class="line"><span>Prepare: conversion paths</span><b>$600 + $600/yr</b></div>':"")+(est.adsNote?'<p class="small">'+est.adsNote+'</p>':"")+
    '<p class="small">Start with a Diagnosis call, $365, credited toward Presence if you move forward within 14 days. Prepare setup is $600 one-time plus $600/yr when you need conversion paths built.</p>'+
-   '<a class="btn" style="text-align:center;text-decoration:none;background:#FFD60A;color:#111" href="mailto:team@goanomalous.com?subject=Quiz%20estimate">"+(A.timeline==="Just researching"?"Email me the estimate":"Let us meet and discuss ideas")+"</a>';
+   '<a class="btn" style="text-align:center;text-decoration:none;background:#FFD60A;color:#111" href="mailto:team@goanomalous.com?subject=Quiz%20estimate">'+(A.timeline==="Just researching"?"Email me the estimate":"Let us meet and discuss ideas")+'</a>';
  }).catch(function(){btn.disabled=false;btn.textContent="Show my estimate";msg.textContent="Something went wrong. Email team@goanomalous.com.";});
 }
 render();
