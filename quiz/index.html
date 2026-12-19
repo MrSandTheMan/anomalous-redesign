@@ -76,7 +76,7 @@ function submit(){
  btn.disabled=true;btn.textContent="Sending...";
  var payload={token:TOKEN,type:"conversion",name:name,email:email,phone:phone,
   estimates:{product:"QUIZ estimate lead",monthly:est.monthly},
-  answers:Object.assign({order:"ANOMALOUS QUIZ LEAD",fit:"Presence, Organic Authority",estimate_monthly:"$"+est.monthly+"/mo",prepare:est.prepare?"yes":"no",ads_note:est.adsNote||"none"},A)};
+  answers:Object.assign(attribution(),{order:"ANOMALOUS QUIZ LEAD",fit:"Presence, Organic Authority",estimate_monthly:"$"+est.monthly+"/mo",prepare:est.prepare?"yes":"no",ads_note:est.adsNote||"none"},A)};
  fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)})
  .then(function(r){return r.json()}).then(function(r){
   if(!(r&&r.ok))throw new Error("bad");
@@ -90,4 +90,7 @@ function submit(){
  }).catch(function(){btn.disabled=false;btn.textContent="Show my estimate";msg.textContent="Something went wrong. Email team@goanomalous.com.";});
 }
 render();
+
+function attribution(){var p=new URLSearchParams(location.search);
+ return {utm_source:p.get("utm_source")||"direct",utm_medium:p.get("utm_medium")||"none",utm_campaign:p.get("utm_campaign")||"none",referrer:document.referrer||"direct",landing_page:location.pathname};}
 </script></body></html>
