@@ -24,7 +24,7 @@ input{width:100%;padding:14px;border:2px solid #111;border-radius:12px;margin:8p
 </style></head><body><div class="wrap">
 <div class="eyebrow">Anomalous</div>
 <h1>What should marketing cost you?</h1>
-<p class="sub">6 questions. Quick estimate at the end. No pitch call required.</p>
+<p class="sub">7 questions. Quick estimate at the end. No pitch call required.</p>
 <div class="bar"><i id="bar"></i></div>
 <div class="card" id="card"></div>
 <p class="small">Questions? Email team@goanomalous.com</p>
@@ -32,6 +32,7 @@ input{width:100%;padding:14px;border:2px solid #111;border-radius:12px;margin:8p
 <script>
 var ENDPOINT="https://script.google.com/macros/s/AKfycbzqxH0u2D4HabAzGGGaOj8gyRElbUPfr8ftrwkDzuIh-tNZ-64TCfHUkneNv4jwA8k8zg/exec", TOKEN="5b6c23719188da0d5dacbc295763ddae77166a87c022df41";
 var Q=[
+ {k:"hiring",q:"Hiring marketing support?",o:["Yes, actively","Open to it","Just researching"]},
  {k:"business",q:"What kind of business?",o:["Real estate agent or team","Home service company","Local business","Other"]},
  {k:"posting",q:"Posting content now?",o:["Not posting","Posting sometimes","Posting weekly","Posting daily"]},
  {k:"need",q:"Biggest need?",o:["Filming and edits","Posting handled for me","Ads that bring leads","All of it"]},
@@ -82,7 +83,7 @@ function submit(){
    est.lines.map(function(l){return '<div class="line"><span>'+l[0]+'</span><b>$'+l[1].toLocaleString()+'</b></div>'}).join("")+
    (est.adsNote?'<p class="small">'+est.adsNote+'</p>':"")+
    '<p class="small">Start with a Diagnosis call, $365, credited toward Presence if you move forward within 14 days. Prepare setup is $600 one-time plus $600/yr when you need conversion paths built.</p>'+
-   '<a class="btn" style="text-align:center;text-decoration:none;background:#FFD60A;color:#111" href="mailto:team@goanomalous.com?subject=Quiz%20estimate">Book my Diagnosis call</a>';
+   '<a class="btn" style="text-align:center;text-decoration:none;background:#FFD60A;color:#111" href="mailto:team@goanomalous.com?subject=Quiz%20estimate">Let's meet and discuss ideas</a>';
  }).catch(function(){btn.disabled=false;btn.textContent="Show my estimate";msg.textContent="Something went wrong. Email team@goanomalous.com.";});
 }
 render();
