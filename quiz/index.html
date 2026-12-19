@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing Budget Quiz | Anomalous</title>
+<meta name="description" content="Answer 6 questions. Get a quick marketing estimate for your business.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GYTP68EH9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7GYTP68EH9');</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F4F1EA;color:#111}
+.wrap{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+.eyebrow{letter-spacing:.18em;font-size:12px;font-weight:700;text-transform:uppercase}
+h1{font-family:Archivo,Inter,sans-serif;font-size:40px;line-height:1.05;margin:12px 0}
+.sub{color:#444;font-size:17px}
+.bar{height:8px;background:#ddd;border-radius:99px;margin:24px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#E00020;width:0;transition:width .3s}
+.card{background:#fff;border:2px solid #111;border-radius:16px;padding:24px}
+.q{font-size:22px;font-weight:800;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;background:#F4F1EA;border:2px solid #111;border-radius:12px;padding:14px 16px;margin:10px 0;font-size:16px;cursor:pointer}
+.opt:hover{background:#FFD60A}
+input{width:100%;padding:14px;border:2px solid #111;border-radius:12px;margin:8px 0;font-size:16px}
+.btn{display:block;width:100%;background:#111;color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:800;cursor:pointer;margin-top:12px}
+.price{font-size:44px;font-weight:900}
+.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ddd}
+.small{color:#555;font-size:14px}
+@media(max-width:640px){h1{font-size:32px}.price{font-size:36px}}
+</style></head><body><div class="wrap">
+<div class="eyebrow">Anomalous</div>
+<h1>What should marketing cost you?</h1>
+<p class="sub">6 questions. Quick estimate at the end. No pitch call required.</p>
+<div class="bar"><i id="bar"></i></div>
+<div class="card" id="card"></div>
+<p class="small">Questions? Email team@goanomalous.com</p>
+</div>
+<script>
+var ENDPOINT="https://script.google.com/macros/s/AKfycbzqxH0u2D4HabAzGGGaOj8gyRElbUPfr8ftrwkDzuIh-tNZ-64TCfHUkneNv4jwA8k8zg/exec", TOKEN="5b6c23719188da0d5dacbc295763ddae77166a87c022df41";
+var Q=[
+ {k:"business",q:"What kind of business?",o:["Real estate agent or team","Home service company","Local business","Other"]},
+ {k:"posting",q:"Posting content now?",o:["Not posting","Posting sometimes","Posting weekly","Posting daily"]},
+ {k:"need",q:"Biggest need?",o:["Filming and edits","Posting handled for me","Ads that bring leads","All of it"]},
+ {k:"ads",q:"Monthly ads budget?",o:["No ads yet","Under $1,000","$1,000 to $3,000","Over $3,000"]},
+ {k:"timeline",q:"When do you want to start?",o:["This month","Next month","Just researching"]},
+ {k:"goal",q:"Main goal?",o:["More leads","More listings or jobs","Look like the authority","All of the above"]}
+];
+var A={},step=0,card=document.getElementById("card");
+function render(){
+ document.getElementById("bar").style.width=(step/Q.length*100)+"%";
+ if(step<Q.length){
+  var q=Q[step];
+  card.innerHTML='<p class="q">'+q.q+'</p>'+q.o.map(function(o){return '<button class="opt" data-v="'+o+'">'+o+'</button>'}).join("");
+  card.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){A[q.k]=b.dataset.v;step++;render();}});
+ } else {
+  card.innerHTML='<p class="q">Where do we send your estimate?</p>'+
+  '<input id="f-name" placeholder="Name" autocomplete="name">'+
+  '<input id="f-email" type="email" placeholder="Email" autocomplete="email">'+
+  '<input id="f-phone" type="tel" placeholder="Phone (optional)" autocomplete="tel">'+
+  '<button class="btn" id="send">Show my estimate</button><p class="small" id="msg"></p>';
+  document.getElementById("send").onclick=submit;
+ }
+}
+function estimate(){
+ var lines=[["Presence: filming + 5 edits",1085]];
+ if(A.need==="Posting handled for me"||A.need==="All of it"||A.posting==="Not posting")lines.push(["Posting, copy + thumbnails",300]);
+ var monthly=lines.reduce(function(s,l){return s+l[1]},0);
+ var adsNote="";
+ if(A.ads==="Under $1,000")adsNote="Ads: Scale needs $1,000/mo minimum spend. Start organic first.";
+ else if(A.ads!=="No ads yet")adsNote="Ads: Scale management is 20% of ad spend, $200 minimum fee, on top of your ad budget.";
+ return {lines:lines,monthly:monthly,adsNote:adsNote};
+}
+function submit(){
+ var name=document.getElementById("f-name").value.trim(),email=document.getElementById("f-email").value.trim(),phone=document.getElementById("f-phone").value.trim();
+ var msg=document.getElementById("msg");
+ if(!name||email.indexOf("@")<1){msg.textContent="Name and a valid email first.";return;}
+ var est=estimate(),btn=document.getElementById("send");
+ btn.disabled=true;btn.textContent="Sending...";
+ var payload={token:TOKEN,type:"conversion",name:name,email:email,phone:phone,
+  estimates:{product:"QUIZ estimate lead",monthly:est.monthly},
+  answers:Object.assign({order:"ANOMALOUS QUIZ LEAD",estimate_monthly:"$"+est.monthly+"/mo",ads_note:est.adsNote||"none"},A)};
+ fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)})
+ .then(function(r){return r.json()}).then(function(r){
+  if(!(r&&r.ok))throw new Error("bad");
+  if(window.gtag)gtag("event","generate_lead",{lead_type:"quiz",value:est.monthly});
+  document.getElementById("bar").style.width="100%";
+  card.innerHTML='<p class="q">Your quick estimate</p><div class="price">$'+est.monthly.toLocaleString()+'<span style="font-size:18px">/mo</span></div>'+
+   est.lines.map(function(l){return '<div class="line"><span>'+l[0]+'</span><b>$'+l[1].toLocaleString()+'</b></div>'}).join("")+
+   (est.adsNote?'<p class="small">'+est.adsNote+'</p>':"")+
+   '<p class="small">Start with a Diagnosis call, $365, credited toward Presence if you move forward within 14 days. Prepare setup is $600 one-time plus $600/yr when you need conversion paths built.</p>'+
+   '<a class="btn" style="text-align:center;text-decoration:none;background:#FFD60A;color:#111" href="mailto:team@goanomalous.com?subject=Quiz%20estimate">Book my Diagnosis call</a>';
+ }).catch(function(){btn.disabled=false;btn.textContent="Show my estimate";msg.textContent="Something went wrong. Email team@goanomalous.com.";});
+}
+render();
+</script></body></html>
