@@ -50,7 +50,7 @@ document.getElementById("form").addEventListener("submit",function(e){
   name:document.getElementById("f-name").value.trim(),
   email:document.getElementById("f-email").value.trim(),
   estimates:{product:"DIAGNOSIS CALL $365",price:365},
-  answers:Object.assign(attribution(),{order:"DIAGNOSIS CALL REQUEST",phone:document.getElementById("f-phone").value.trim(),option_1:document.getElementById("f-time1").value.trim(),option_2:document.getElementById("f-time2").value.trim()})};
+  answers:Object.assign(attribution(),{order:"[DIAGNOSIS] $365 call request",phone:document.getElementById("f-phone").value.trim(),option_1:document.getElementById("f-time1").value.trim(),option_2:document.getElementById("f-time2").value.trim()})};
  fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)})
  .then(function(r){return r.json()}).then(function(r){
   if(!(r&&r.ok))throw new Error("bad");
