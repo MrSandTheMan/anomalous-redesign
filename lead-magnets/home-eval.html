@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Selling Near You · Anomalous</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f6f6f6; color: #1d1d1d; line-height: 1.55; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  header.hero { background: #1d1d1d; color: #fcfcfc; border-radius: 14px; padding: 36px 32px; margin-bottom: 28px; }
+  .kicker { font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #ff0004; margin-bottom: 8px; }
+  .hero h1 { font-size: 30px; font-weight: 700; margin-bottom: 6px; }
+  .hero p { color: #b9b4aa; font-size: 15px; }
+  .card { background: #fff; border: 1px solid #e3e3e3; border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+  .card h2 { font-size: 20px; color: #1d1d1d; margin-bottom: 4px; }
+  .sub { color: #6f6a5e; font-size: 14px; margin-bottom: 8px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+  input[type=email], input[type=text], input[type=number], select { width: 100%; padding: 11px 12px; border: 1px solid #e3e3e3; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row .f { flex: 1 1 120px; }
+  .btn { display: inline-block; background: #ff0004; color: #fff; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; border: none; cursor: pointer; margin-top: 20px; }
+  .btn:hover { background: #cc2127; }
+  .comp { border: 1px solid #e9e9e9; border-radius: 10px; padding: 16px 18px; margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .comp .addr { font-weight: 700; font-size: 15.5px; }
+  .comp .meta { font-size: 13.5px; color: #6f6a5e; margin-top: 2px; }
+  .comp .price { font-size: 22px; font-weight: 800; white-space: nowrap; }
+  .match { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-top: 6px; }
+  .match.high { background: #e4f5e4; color: #1e7a1e; }
+  .match.mid { background: #fdf3dd; color: #8a5a00; }
+  .match.low { background: #f1f1f1; color: #6f6a5e; }
+  .sampletag { display: inline-block; font-size: 11.5px; font-weight: 700; background: #f7e8c8; color: #8a5a00; padding: 3px 10px; border-radius: 20px; margin-bottom: 6px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0 4px; }
+  .stat { background: #f6f6f6; border-radius: 10px; padding: 16px; }
+  .stat .num { font-size: 24px; font-weight: 800; }
+  .stat .lbl { font-size: 12.5px; color: #6f6a5e; margin-top: 2px; }
+  .note { font-size: 13.5px; color: #6f6a5e; background: #fcfcfc; border-left: 3px solid #ff0004; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-top: 14px; }
+  #results { display: none; }
+  .back { display: inline-block; margin-bottom: 16px; font-size: 14px; color: #6f6a5e; text-decoration: none; }
+  footer { text-align: center; color: #8a857a; font-size: 13px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← All free tools</a>
+
+  <header class="hero">
+    <div class="kicker">Tool 02 · Free</div>
+    <h1>What's actually selling near you.</h1>
+    <p>Tell us about your home — we'll show you similar homes nearby that actually sold, and what buyers paid.</p>
+  </header>
+
+  <div class="card" id="formcard">
+    <h2>Your home</h2>
+    <p class="sub">Four quick details. We match you against real sold data.</p>
+    <form id="evalform">
+      <div class="row">
+        <div class="f">
+          <label for="beds">Bedrooms</label>
+          <select id="beds" required>
+            <option value="">—</option>
+            <option>1</option><option>2</option><option selected>3</option>
+            <option>4</option><option>5</option><option>6</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="baths">Bathrooms</label>
+          <select id="baths" required>
+            <option value="">—</option>
+            <option>1</option><option>1.5</option><option selected>2</option>
+            <option>2.5</option><option>3</option><option>3.5</option><option>4</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="sqft">Sq ft (approx)</label>
+          <input type="number" id="sqft" min="300" max="20000" placeholder="1,850" required>
+        </div>
+        <div class="f">
+          <label for="zip">ZIP code</label>
+          <input type="text" id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="12754" required>
+        </div>
+      </div>
+      <label for="email">Email (we'll send your full comp report here)</label>
+      <input type="email" id="email" required placeholder="jane@email.com">
+      <button class="btn" type="submit">Find similar sold homes →</button>
+    </form>
+  </div>
+
+  <div id="results">
+    <div class="card">
+      <span class="sampletag">SAMPLE DATA — connect your comps feed before launch</span>
+      <h2 id="resulthead">Similar sold homes</h2>
+      <p class="sub">Ranked by how closely each matches your home. Medians reflect your closest matches.</p>
+      <div id="complist"></div>
+      <div class="stats">
+        <div class="stat"><div class="num" id="statprice">–</div><div class="lbl">Median sold price (top matches)</div></div>
+        <div class="stat"><div class="num" id="statsqft">–</div><div class="lbl">Median $/sq ft</div></div>
+        <div class="stat"><div class="num" id="statdom">–</div><div class="lbl">Median days on market</div></div>
+      </div>
+      <div class="note"><strong>What this tells you:</strong> these are the prices buyers actually paid for homes like yours — and how fast they moved. Your full report, with more comps and price trends, is on its way to <strong id="emaillabel"></strong>.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The fine print (we keep it honest)</h2>
+    <p class="sub" style="margin-bottom:0">This tool shows publicly recorded sold data for comparable homes. It is not an appraisal and not a price opinion on your home — Sandy Rodriguez is not a licensed real estate agent. Think of it as the data; your imagination does the rest.</p>
+  </div>
+
+  <footer>© 2026 Anomalous LLC · For informational purposes only.</footer>
+</div>
+
+<script>
+/* ============================================================
+   INTEGRATION HOOK — connect your comps data source here.
+   Until then, the page shows clearly-labeled sample data.
+   ============================================================ */
+const REPORT_ENDPOINT = null; // e.g. "https://your-crm.com/api/comp-report"
+
+const COMPS = [
+  { addr: '47 Maple Ave', zip: '12754', price: 685000, beds: 3, baths: 2,   sqft: 1840, sold: 'Aug 2026', dom: 18 },
+  { addr: '112 Oak St',   zip: '12754', price: 712500, beds: 4, baths: 2.5, sqft: 2100, sold: 'Jul 2026', dom: 24 },
+  { addr: '8 Birch Ln',   zip: '12754', price: 649000, beds: 3, baths: 1.5, sqft: 1620, sold: 'Jun 2026', dom: 31 },
+  { addr: '23 Cedar Rd',  zip: '12754', price: 698000, beds: 3, baths: 2.5, sqft: 1950, sold: 'Aug 2026', dom: 15 },
+  { addr: '91 Elm Dr',    zip: '12754', price: 735000, beds: 4, baths: 3,   sqft: 2300, sold: 'May 2026', dom: 27 },
+  { addr: '5 Willow Ct',  zip: '12754', price: 625000, beds: 2, baths: 1.5, sqft: 1480, sold: 'Jul 2026', dom: 35 },
+  { addr: '14 Ridge View',zip: '12754', price: 669000, beds: 3, baths: 2,   sqft: 1780, sold: 'Aug 2026', dom: 21 },
+  { addr: '77 Pond Rd',   zip: '12754', price: 704000, beds: 4, baths: 2,   sqft: 2050, sold: 'Jun 2026', dom: 19 }
+];
+
+const fmt = n => '$' + Math.round(n).toLocaleString();
+const median = a => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+/* Similarity: penalize bed/bath count gaps and sqft percentage gaps */
+function matchScore(c, u) {
+  const bedPen = Math.abs(c.beds - u.beds) * 22;
+  const bathPen = Math.abs(c.baths - u.baths) * 14;
+  const sqftPen = (Math.abs(c.sqft - u.sqft) / u.sqft) * 55;
+  return Math.max(5, Math.round(100 - bedPen - bathPen - sqftPen));
+}
+
+function matchClass(s) { return s >= 80 ? 'high' : s >= 60 ? 'mid' : 'low'; }
+
+function renderResults(u) {
+  const ranked = COMPS
+    .map(c => ({ ...c, score: matchScore(c, u) }))
+    .sort((a, b) => b.score - a.score);
+
+  document.getElementById('resulthead').textContent =
+    'Similar sold homes near ' + u.zip;
+
+  document.getElementById('complist').innerHTML = ranked.map(c =>
+    '<div class="comp"><div><div class="addr">' + c.addr + '</div>' +
+    '<div class="meta">' + c.beds + ' bd · ' + c.baths + ' ba · ' +
+    c.sqft.toLocaleString() + ' sq ft · sold ' + c.sold + ' (' + c.dom + ' days on market)</div>' +
+    '<span class="match ' + matchClass(c.score) + '">' + c.score + '% match</span></div>' +
+    '<div class="price">' + fmt(c.price) + '</div></div>'
+  ).join('');
+
+  const top = ranked.slice(0, 4);
+  document.getElementById('statprice').textContent = fmt(median(top.map(c => c.price)) / 1000) + 'K';
+  document.getElementById('statsqft').textContent = '$' + Math.round(median(top.map(c => c.price / c.sqft)));
+  document.getElementById('statdom').textContent = Math.round(median(top.map(c => c.dom))) + ' days';
+}
+
+document.getElementById('evalform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const u = {
+    beds: parseFloat(document.getElementById('beds').value),
+    baths: parseFloat(document.getElementById('baths').value),
+    sqft: parseFloat(document.getElementById('sqft').value),
+    zip: document.getElementById('zip').value.trim(),
+    email: document.getElementById('email').value.trim()
+  };
+
+  if (REPORT_ENDPOINT) {
+    try {
+      await fetch(REPORT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(u)
+      });
+    } catch (err) { /* fall through to results */ }
+  }
+  document.getElementById('formcard').style.display = 'none';
+  document.getElementById('emaillabel').textContent = u.email;
+  document.getElementById('results').style.display = 'block';
+  renderResults(u);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
