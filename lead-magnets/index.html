@@ -87,5 +87,5 @@
   document.getElementById('download-checklist').addEventListener('click',function(){var lines=['FOR-SALE PREP CHECKLIST',''];groups.forEach(function(g,gi){lines.push(g.title.toUpperCase());g.items.forEach(function(text,ii){var input=checklist.querySelector('[data-id="'+gi+'-'+ii+'"]');lines.push((input.checked?'[x] ':'[ ] ')+text)});lines.push('')});var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='for-sale-prep-checklist.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)});
 }());
 </script>
-</body>
+<p style="padding:20px 6vw"><a href="../" style="background:#111;color:#fff;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:800;font-family:Inter,system-ui,sans-serif">Back home</a></p></body>
 </html>
