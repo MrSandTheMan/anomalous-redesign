@@ -220,3 +220,5 @@ footer a:hover{color:var(--red-soft)}
 .tool-thumb{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#FFD60A;color:#111;font-weight:900;font-size:28px;text-align:center;padding:16px}
 .tool-card .body{padding:20px 22px;display:block}.tool-card h3{margin:0 0 6px}.tool-card p{margin:0}
 @media(max-width:820px){.hero-split{grid-template-columns:1fr!important}}
+.phase:nth-child(even){grid-template-columns:1fr minmax(0,230px)}
+@media(max-width:820px){.phase,.phase:nth-child(even){grid-template-columns:1fr}}
