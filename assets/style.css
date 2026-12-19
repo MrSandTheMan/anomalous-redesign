@@ -218,4 +218,4 @@ footer a:hover{color:var(--red-soft)}
 .tool-card{background:#111;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:block}
 .tool-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .tool-thumb{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#FFD60A;color:#111;font-weight:900;font-size:28px;text-align:center;padding:16px}
-.tool-card .body{padding:16px}
+.tool-card .body{padding:20px 22px;display:block}.tool-card h3{margin:0 0 6px}.tool-card p{margin:0}
