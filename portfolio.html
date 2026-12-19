@@ -132,7 +132,7 @@
     <button class="close" data-close-modal aria-label="Close">&times;</button>
     <span class="chip" id="mBroker">Brokerage</span>
     <h3 id="mName">Customer</h3>
-    <video id="mVideo" class="reel" controls playsinline preload="none"></video>
+    <video id="mVideo" class="reel" controls playsinline preload="auto"></video>
     <p style="margin-top:14px"><button class="btn ghost" data-close-modal>Close</button></p>
   </div>
 </div>
@@ -167,5 +167,5 @@
   <a href="portfolio.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Our Work</a>
 </nav>
 <script src="assets/app.js"></script>
-</body>
+<script>document.querySelectorAll(".pcard").forEach(function(c){var warm=function(){var v=document.createElement("video");v.preload="auto";v.src=c.dataset.video;};c.addEventListener("mouseenter",warm,{once:true});c.addEventListener("touchstart",warm,{once:true,passive:true});});</script></body>
 </html>
