@@ -1,73 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Seller Tools · Anomalous</title>
+<meta name="description" content="Three free tools for NYC home sellers: floorplan, nearby sales, for-sale prep checklist.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GYTP68EH9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7GYTP68EH9');</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f6f6f6; color: #1d1d1d; line-height: 1.55; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
-  header.hero { position: relative; overflow: hidden; color: #fcfcfc; border-radius: 14px; padding: 64px 32px; margin-bottom: 28px; background: #1d1d1d url('cover.jpg') center 35% / cover no-repeat; }
-  header.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.15) 0%, rgba(10,10,10,.62) 100%); }
-  header.hero > * { position: relative; z-index: 1; }
-  .kicker { font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #ff0004; margin-bottom: 8px; }
-  .hero h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
-  .hero p { color: #b9b4aa; font-size: 15px; max-width: 640px; }
-  .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
-  .tool { background: #fff; border: 1px solid #e3e3e3; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; }
-  .tool .num { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #ff0004; text-transform: uppercase; margin-bottom: 8px; }
-  .tool h2 { font-size: 20px; color: #1d1d1d; margin-bottom: 8px; }
-  .tool p { font-size: 14.5px; color: #6f6a5e; margin-bottom: 20px; flex: 1; }
-  .btn { display: inline-block; background: #ff0004; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; text-align: center; }
-  .btn:hover { background: #cc2127; }
-  .how { background: #fff; border: 1px solid #e3e3e3; border-radius: 12px; padding: 28px; margin-bottom: 20px; }
-  .how h2 { font-size: 20px; margin-bottom: 12px; }
-  .how ol { padding-left: 20px; }
-  .how li { margin-bottom: 10px; font-size: 15px; }
-  footer { text-align: center; color: #8a857a; font-size: 13px; margin-top: 32px; }
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <header class="hero">
-    <div class="kicker">Anomalous · Free tools for NYC home sellers</div>
-    <h1>Sell smarter, not harder.</h1>
-    <p>Three free tools built by Sandy Rodriguez — the same systems behind our clients' premium listings. Pick one, use it free, keep the results.</p>
-  </header>
-
-  <div class="tools">
-    <div class="tool">
-      <div class="num">Tool 01</div>
-      <h2>Floorplan from your walkthrough</h2>
-      <p>Film a quick phone video walkthrough of your home. We turn it into a professional floorplan — free.</p>
-      <a class="btn" href="floorplan.html">Get my floorplan →</a>
-    </div>
-    <div class="tool">
-      <div class="num">Tool 02</div>
-      <h2>What's selling near you</h2>
-      <p>See what similar homes in your area actually sold for — real data, no guesswork, no sales pitch.</p>
-      <a class="btn" href="home-eval.html">See sold comps →</a>
-    </div>
-    <div class="tool">
-      <div class="num">Tool 03</div>
-      <h2>For-sale prep checklist</h2>
-      <p>The room-by-room checklist that gets homes photo-ready. Saves your progress so you can finish later.</p>
-      <a class="btn" href="prep-checklist.html">Start the checklist →</a>
-    </div>
-  </div>
-
-  <div class="how">
-    <h2>How it works</h2>
-    <ol>
-      <li><strong>Pick a tool</strong> — each one takes under 5 minutes.</li>
-      <li><strong>Get instant value</strong> — results on screen, no waiting.</li>
-      <li><strong>Keep the output</strong> — floorplans, comp reports, and checklists are yours to keep.</li>
-    </ol>
-  </div>
-
-  <footer>© 2026 Anomalous LLC · Built by Sandy Rodriguez · For informational purposes only.</footer>
-</div>
-</body>
-</html>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#0c0c0c;color:#f4f1ea}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:48px 6vw;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.88)),url('images/web-hero.jpg') center/cover no-repeat}
+.kicker{letter-spacing:.22em;font-size:12px;font-weight:800;text-transform:uppercase;color:#ff2a2e}
+.hero h1{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(52px,11vw,140px);line-height:.92;text-transform:uppercase;margin:16px 0}
+.hero h1 .yr{color:#E00020}
+.hero p{max-width:560px;color:#d8d2c4;font-size:18px}
+.explore{display:inline-block;margin-top:28px;background:#E00020;color:#fff;padding:16px 28px;border-radius:12px;font-weight:800;text-decoration:none;width:fit-content}
+.tools{padding:72px 6vw}
+.tools h2{font-family:Archivo,sans-serif;font-size:clamp(34px,6vw,64px);text-transform:uppercase;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#151515;border:1px solid #2a2a2a;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;display:block}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .body{padding:24px}
+.num{color:#ff2a2e;font-weight:900;letter-spacing:.18em;font-size:13px}
+.card h3{font-family:Archivo,sans-serif;font-size:26px;margin:10px 0}
+.card p{color:#b9b4aa;line-height:1.55}
+.card .go{margin-top:18px;font-weight:800;color:#FFD60A}
+.how{padding:0 6vw 72px;color:#d8d2c4;max-width:820px}
+.how h2{font-family:Archivo,sans-serif;text-transform:uppercase;margin-bottom:16px;color:#f4f1ea}
+.how li{margin:0 0 10px 20px;line-height:1.6}
+footer{padding:32px 6vw;color:#8a857a;font-size:13px;border-top:1px solid #2a2a2a}
+</style></head><body>
+<header class="hero">
+<div class="kicker">Anomalous · Free tools for NYC home sellers</div>
+<h1>Smarter,<br>not harder <span class="yr">26</span></h1>
+<p>Three free tools built by Sandy Rodriguez, the same systems behind our customers' premium listings. Pick one, use it free, keep the results.</p>
+<a class="explore" href="#tools">Explore tools</a>
+</header>
+<section class="tools" id="tools">
+<h2>Choose your tool</h2>
+<div class="grid">
+<a class="card" href="floorplan.html"><img src="images/web-floorplan-card.jpg" alt="Floorplan from your walkthrough"><span class="body" style="display:block"><span class="num">01</span><h3>Floorplan</h3><p>Film a quick phone walkthrough. We turn it into a professional floorplan, free.</p><p class="go">Get my floorplan →</p></span></a>
+<a class="card" href="home-eval.html"><img src="images/web-comps-card.webp" alt="Compare nearby sales"><span class="body" style="display:block"><span class="num">02</span><h3>Compare Nearby Sales</h3><p>See what similar homes near you actually sold for. Real data, no guesswork.</p><p class="go">See sold comps →</p></span></a>
+<a class="card" href="prep-checklist.html"><img src="images/web-checklist-card.webp" alt="For-sale prep checklist"><span class="body" style="display:block"><span class="num">03</span><h3>For-Sale Prep Checklist</h3><p>The room-by-room checklist that gets homes photo-ready. Saves your progress.</p><p class="go">Start the checklist →</p></span></a>
+</div></section>
+<section class="how"><h2>How it works</h2><ol>
+<li><strong>Pick a tool</strong>, each one takes under 5 minutes.</li>
+<li><strong>Get instant value</strong>, results on screen, no waiting.</li>
+<li><strong>Keep the output</strong>, floorplans, comp reports, and checklists are yours.</li>
+</ol></section>
+<footer>© 2026 Anomalous LLC · Built by Sandy Rodriguez · For informational purposes only.</footer>
+</body></html>
