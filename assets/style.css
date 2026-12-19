@@ -207,3 +207,15 @@ footer a:hover{color:var(--red-soft)}
 .book-step{margin-top:24px}
 .book-step h3{font-size:20px;margin-bottom:6px}
 .book-note{font-size:13px;color:var(--muted);margin-top:10px}
+.nav .drop{position:relative}
+.nav .drop>button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.nav .drop-menu{display:none;position:absolute;top:100%;left:0;background:#0c0c0c;border:1px solid var(--line);border-radius:12px;padding:8px;min-width:220px;z-index:50}
+.nav .drop:hover .drop-menu,.nav .drop:focus-within .drop-menu{display:block}
+.nav .drop-menu a{display:block;padding:10px 12px;border-radius:8px}
+@media(max-width:820px){.nav .drop-menu{position:static;border:0;padding:0 0 0 16px}}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:820px){.tool-grid{grid-template-columns:1fr}}
+.tool-card{background:#111;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:block}
+.tool-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.tool-thumb{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#FFD60A;color:#111;font-weight:900;font-size:28px;text-align:center;padding:16px}
+.tool-card .body{padding:16px}
