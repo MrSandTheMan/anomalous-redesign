@@ -49,12 +49,12 @@
     <p class="lede">Eighteen customers, on camera. Agents and teams who trusted Anomalous with their name, their listings, and their feed. Tap any card for the reel.</p>
   </div>
   <div class="filters reveal" role="group" aria-label="Filter by brokerage">
-    <button class="on" data-filter="all">All 18</button>
-    <button data-filter="serhant">Serhant, 4</button>
-    <button data-filter="elliman">Douglas Elliman, 8</button>
-    <button data-filter="compass">Compass, 3</button>
-    <button data-filter="sothebys">Sotheby's, 1</button>
-    <button data-filter="other">Other, 2</button>
+    <button class="on" data-filter="all">All (18)</button>
+    <button data-filter="serhant">Serhant (4)</button>
+    <button data-filter="elliman">Douglas Elliman (8)</button>
+    <button data-filter="compass">Compass (3)</button>
+    <button data-filter="sothebys">Sotheby's (1)</button>
+    <button data-filter="other">Other (2)</button>
   </div>
 </div>
 
@@ -167,5 +167,5 @@
   <a href="portfolio.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Our Work</a>
 </nav>
 <script src="assets/app.js"></script>
-<script>document.querySelectorAll(".pcard").forEach(function(c){var warm=function(){var v=document.createElement("video");v.preload="auto";v.src=c.dataset.video;};c.addEventListener("mouseenter",warm,{once:true});c.addEventListener("touchstart",warm,{once:true,passive:true});});</script></body>
+<script>document.querySelectorAll(".pcard").forEach(function(c){var warm=function(){var s=c.dataset.video;if(/\.m3u8($|\?)/.test(s)){fetch(s).catch(function(){});}else{var v=document.createElement("video");v.preload="auto";v.src=s;}};c.addEventListener("mouseenter",warm,{once:true});c.addEventListener("touchstart",warm,{once:true,passive:true});});</script></body>
 </html>
