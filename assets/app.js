@@ -145,7 +145,7 @@
       stopReel();
       modal.hidden = true; document.body.style.overflow = "";
     }
-    function playReel(src) {
+    function playReel(src, poster) {
       if (!src) return;
       if (hls) { hls.destroy(); hls = null; }
       if (src.indexOf("drive.google.com") > -1) {
@@ -157,6 +157,7 @@
       if (!mVideo) return;
       if (mFrame) { mFrame.removeAttribute("src"); mFrame.hidden = true; }
       mVideo.hidden = false;
+      if (poster) mVideo.poster = poster; else mVideo.removeAttribute("poster");
       mVideo.removeAttribute("src"); mVideo.load();
       var isHls = /\.m3u8($|\?)/.test(src);
       var nativeHls = isHls && mVideo.canPlayType("application/vnd.apple.mpegurl");
@@ -183,7 +184,7 @@
         mName.textContent = card.getAttribute("data-name");
         mBroker.textContent = card.getAttribute("data-brokerage-label");
         modal.hidden = false; document.body.style.overflow = "hidden";
-        playReel(card.getAttribute("data-video"));
+        playReel(card.getAttribute("data-video"), card.getAttribute("data-poster"));
       });
     });
     $$("[data-close-modal]").forEach(function (b) {
