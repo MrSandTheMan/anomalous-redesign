@@ -146,13 +146,26 @@
     }
     function playReel(src) {
       if (!mVideo || !src) return;
-      if (/\.m3u8($|\?)/.test(src) && window.Hls && Hls.isSupported()) {
+      if (hls) { hls.destroy(); hls = null; }
+      mVideo.removeAttribute("src"); mVideo.load();
+      var isHls = /\.m3u8($|\?)/.test(src);
+      var nativeHls = isHls && mVideo.canPlayType("application/vnd.apple.mpegurl");
+      if (isHls && !nativeHls && window.Hls && Hls.isSupported()) {
         hls = new Hls();
         hls.loadSource(src);
         hls.attachMedia(mVideo);
+        hls.on(Hls.Events.MANIFEST_PARSED, function () {
+          var p = mVideo.play(); if (p && p.catch) p.catch(function () {});
+        });
+        hls.on(Hls.Events.ERROR, function (e, data) {
+          if (!data.fatal) return;
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
+          else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
+        });
       } else {
         /* MP4 files play directly; Safari also plays HLS natively. */
         mVideo.src = src;
+        var p2 = mVideo.play(); if (p2 && p2.catch) p2.catch(function () {});
       }
     }
     $$(".pcard").forEach(function (card) {
