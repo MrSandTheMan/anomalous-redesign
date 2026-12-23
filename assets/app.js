@@ -125,7 +125,7 @@
       $$(".filters button").forEach(function (b) { b.classList.remove("on"); });
       btn.classList.add("on");
       var f = btn.getAttribute("data-filter");
-      $$(".pcard").forEach(function (card) {
+      $$("#clientGrid .pcard").forEach(function (card) {
         card.style.display = (f === "all" || card.getAttribute("data-brokerage") === f) ? "" : "none";
       });
     });
@@ -178,7 +178,7 @@
         var p2 = mVideo.play(); if (p2 && p2.catch) p2.catch(function () {});
       }
     }
-    $$(".pcard").forEach(function (card) {
+    $$(".pcard[data-video]").forEach(function (card) {
       card.addEventListener("click", function () {
         mName.textContent = card.getAttribute("data-name");
         mBroker.textContent = card.getAttribute("data-brokerage-label");
