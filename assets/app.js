@@ -128,6 +128,8 @@
       $$("#clientGrid .pcard").forEach(function (card) {
         card.style.display = (f === "all" || card.getAttribute("data-brokerage") === f) ? "" : "none";
       });
+      var aem = document.querySelector("#aem-team");
+      if (aem) aem.style.display = (f === "all" || f === "elliman") ? "" : "none";
     });
   });
 
@@ -180,6 +182,9 @@
       }
     }
     $$(".pcard[data-video]").forEach(function (card) {
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); }
+      });
       card.addEventListener("click", function () {
         mName.textContent = card.getAttribute("data-name");
         mBroker.textContent = card.getAttribute("data-brokerage-label");
