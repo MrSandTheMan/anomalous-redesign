@@ -134,10 +134,11 @@
   /* Portfolio modal (reels play in-page, HLS via hls.js when needed) */
   var modal = $("#clientModal");
   if (modal) {
-    var mName = $("#mName"), mBroker = $("#mBroker"), mVideo = $("#mVideo");
+    var mName = $("#mName"), mBroker = $("#mBroker"), mVideo = $("#mVideo"), mFrame = $("#mFrame");
     var hls = null;
     function stopReel() {
-      if (mVideo) { mVideo.pause(); mVideo.removeAttribute("src"); mVideo.load(); }
+      if (mVideo) { mVideo.pause(); mVideo.removeAttribute("src"); mVideo.load(); mVideo.hidden = false; }
+      if (mFrame) { mFrame.removeAttribute("src"); mFrame.hidden = true; }
       if (hls) { hls.destroy(); hls = null; }
     }
     function closeModal() {
@@ -145,8 +146,17 @@
       modal.hidden = true; document.body.style.overflow = "";
     }
     function playReel(src) {
-      if (!mVideo || !src) return;
+      if (!src) return;
       if (hls) { hls.destroy(); hls = null; }
+      if (src.indexOf("drive.google.com") > -1) {
+        /* Drive embed: iframe player, native video hidden. */
+        if (mVideo) { mVideo.pause(); mVideo.removeAttribute("src"); mVideo.load(); mVideo.hidden = true; }
+        if (mFrame) { mFrame.hidden = false; mFrame.src = src; }
+        return;
+      }
+      if (!mVideo) return;
+      if (mFrame) { mFrame.removeAttribute("src"); mFrame.hidden = true; }
+      mVideo.hidden = false;
       mVideo.removeAttribute("src"); mVideo.load();
       var isHls = /\.m3u8($|\?)/.test(src);
       var nativeHls = isHls && mVideo.canPlayType("application/vnd.apple.mpegurl");
