@@ -249,3 +249,6 @@ footer .cols{grid-template-columns:1fr 1fr 1fr}
   .nav .drop{display:block}
   .nav .drop>button{padding:12px 0;font-size:16px;width:100%;text-align:left}
 }
+
+.modal iframe.reel{border:0;width:min(100%,calc(min(64vh,640px)*9/16))}
+.modal .reel[hidden]{display:none}
