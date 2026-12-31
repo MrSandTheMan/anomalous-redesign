@@ -10,7 +10,18 @@ header{padding:28px 0;border-bottom:1px solid #2A2A2A;display:flex;justify-conte
 .logo{font-family:Archivo,sans-serif;font-weight:900;font-size:28px;color:#fff;text-decoration:none}
 .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#B8B2A6}
 .hero{padding:52px 0 40px;text-align:left}
-.pic{width:104px;height:104px;border-radius:50%;border:4px solid #E00020;background:#1C1C1C;display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:900;font-size:34px;color:#fff}
+.pic{width:104px;height:104px;border-radius:50%;border:4px solid #E00020;object-fit:cover;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px}
+.stat{background:#151515;border:1px solid #2E2E2E;border-radius:16px;padding:18px}
+.stat b{font-family:Archivo,sans-serif;font-size:30px;display:block;color:#fff}
+.stat span{color:#B8B2A6;font-size:13px;line-height:1.5;display:block;margin-top:4px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center;margin:12px 0;color:#CFC9BC}
+.bar{height:14px;background:#262626;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:#FFD500;border-radius:99px}
+.bar.red i{background:#E00020}
+details{margin-top:20px;background:#151515;border:1px solid #2E2E2E;border-radius:16px;padding:18px 20px}
+summary{font-weight:800;cursor:pointer;color:#fff}
+details p{color:#CFC9BC;line-height:1.65}
 .eyebrow{color:#FF2A2A;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin:24px 0 0}
 h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(42px,8vw,76px);line-height:1.04;margin:14px 0}
 .sub{font-size:19px;line-height:1.6;color:#D8D2C6;max-width:680px;margin:0 0 8px}
@@ -31,7 +42,7 @@ footer a{color:#fff;font-weight:700}
 <header><a class="logo" href="https://goanomalous.com/">@ ANOMALOUS</a><span class="tag">GoZak</span></header>
 
 <div class="hero">
-<div class="pic" role="img" aria-label="Zak Resnick Instagram profile photo placeholder">ZR</div>
+<img class="pic" src="../assets/gozak-profile.jpg" alt="Zak Resnick" width="104" height="104">
 <p class="eyebrow">Zak Resnick · Compass</p>
 <h1>Your project,<br><em>moving.</em></h1>
 <p class="sub">Your 60-day Instagram audit and next steps live here.</p>
@@ -43,15 +54,34 @@ footer a{color:#fff;font-weight:700}
 <div class="card">
 <p class="kicker">Now</p>
 <h3>60-day Instagram audit</h3>
-<p>Findings are being prepared and will land in the section below.</p>
+<p>Your deal proof is strong. The next move is turning it into weekly video authority, so the market hears your voice, not just your results.</p>
 </div>
 </section>
 
 <section>
 <h2>Audit findings</h2>
-<div class="card placeholder">
-<h3>Audit copy pending</h3>
-<p>Placeholder only. No findings are published here yet.</p>
+<div class="stats">
+<div class="stat"><b>22,103</b><span>Followers on @zakresnick, verified Dec 31</span></div>
+<div class="stat"><b>6 posts</b><span>In 60 days, 0.7 per week. 4 carousels, 2 photos</span></div>
+<div class="stat"><b>0 reels</b><span>No video in 60 days</span></div>
+<div class="stat"><b>5.8</b><span>Comments per post, 35 total</span></div>
+</div>
+<div class="card">
+<p class="kicker">Trend, November to December</p>
+<h3>Cadence doubled. Comments per post fell 33%.</h3>
+<div class="bar-row"><span>Nov posts</span><div class="bar"><i style="width:50%"></i></div><span>2 posts</span></div>
+<div class="bar-row"><span>Dec posts</span><div class="bar"><i style="width:100%"></i></div><span>4 posts</span></div>
+<div class="bar-row"><span>Nov comments</span><div class="bar red"><i style="width:100%"></i></div><span>7.5 / post</span></div>
+<div class="bar-row"><span>Dec comments</span><div class="bar red"><i style="width:67%"></i></div><span>5.0 / post</span></div>
+<p>Posting more is not the gap. Format is. Your best post was the holiday tipping guide, 9 comments. Education beat deal proof. Deals prove credibility, teaching starts conversations.</p>
+</div>
+<div class="card">
+<p class="kicker">What is working</p>
+<ul>
+<li>Deal proof is strong: Riverside $5.295M, Bowen $2.125M, Link $1.499M.</li>
+<li>REBNY Deal of the Year 2025 in bio. Instant authority.</li>
+<li>Education wins comments. The tipping guide led all six posts.</li>
+</ul>
 </div>
 </section>
 
@@ -59,8 +89,10 @@ footer a{color:#fff;font-weight:700}
 <h2>Bottlenecks</h2>
 <div class="card">
 <ul>
-<li>Audit findings pending final copy.</li>
-<li>Instagram profile photo pending.</li>
+<li>No reels and no face-to-camera video in 60 days.</li>
+<li>0.7 posts per week. The audience is there, the cadence is not.</li>
+<li>No keyword call to action and no lead capture beyond the bio link.</li>
+<li>Education is light. Proof heavy, teaching light.</li>
 </ul>
 </div>
 </section>
@@ -69,13 +101,17 @@ footer a{color:#fff;font-weight:700}
 <h2>Next steps</h2>
 <div class="card">
 <ul>
-<li>Review the audit findings once posted.</li>
-<li>Confirm the first content priorities.</li>
-<li>Book the first filming block.</li>
+<li>Diagnosis call: lock the plan and the first content priorities.</li>
+<li>Film a five-video bank in one block.</li>
+<li>Test a keyword call to action on the first teaching video.</li>
 </ul>
 </div>
 </section>
 
+<details>
+<summary>Save this page to your home screen</summary>
+<p>iPhone: tap Share, then Add to Home Screen. Android: tap the menu, then Add to Home screen.</p>
+</details>
 <footer>
 <p>Questions? Email <a href="mailto:team@goanomalous.com">team@goanomalous.com</a></p>
 <p>This page updates live as your project moves.</p>
